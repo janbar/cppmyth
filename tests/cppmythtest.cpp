@@ -205,7 +205,7 @@ int main(int argc, char** argv)
         chantest = (*channel)[0];
 
         Myth::CaptureCardListPtr clist = control.GetCaptureCardList();
-        Myth::DBGLevel(MYTH_DBG_DEBUG);
+        Myth::DBGLevel(MYTH_DBG_PROTO);
         for (unsigned i = 0; i < clist->size(); ++i)
         {
           Myth::ProtoRecorder recorder((*clist)[i]->cardId, config.host, config.proto_port);
@@ -235,7 +235,7 @@ int main(int argc, char** argv)
     if (!pl->empty())
     {
       fprintf(stderr, "\n***\n*** Testing protocol transfer\n***\n");
-      int n = pl->size() - 1;
+      int n = pl->size() >> 1;
 
       Myth::RecordingPlayback pb(event);
       //Myth::RecordingPlayback pb(config.host, config.proto_port);
@@ -261,7 +261,7 @@ int main(int argc, char** argv)
       control.QueryGenPixmap(*(*pl)[n]);
     }
 
-    Myth::DBGLevel(MYTH_DBG_DEBUG);
+    Myth::DBGLevel(MYTH_DBG_PROTO);
 
     if (chantest)
     {
